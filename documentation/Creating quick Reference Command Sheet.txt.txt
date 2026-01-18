@@ -1,0 +1,115 @@
+bash
+
+cd /home/claude && cat > quick-start-commands.txt << 'EOF'
+MILVUS DOCKER - QUICK REFERENCE COMMANDS
+========================================
+
+INITIAL INSTALLATION (One-time Setup)
+-------------------------------------
+# Run the PowerShell installation script:
+.\install-milvus-docker.ps1
+
+
+MANUAL INSTALLATION
+-------------------
+# Create directory and navigate
+New-Item -ItemType Directory -Path "$HOME\milvus-docker" -Force
+Set-Location "$HOME\milvus-docker"
+
+# Download docker-compose.yml
+Invoke-WebRequest -Uri "https://github.com/milvus-io/milvus/releases/download/v2.4.17/milvus-standalone-docker-compose.yml" -OutFile "docker-compose.yml"
+
+# Pull images and start
+docker compose pull
+docker compose up -d
+
+
+DAILY OPERATIONS
+----------------
+# Start Milvus (if stopped)
+cd $HOME\milvus-docker
+docker compose start
+
+# Stop Milvus (keeps data)
+docker compose stop
+
+# Restart Milvus
+docker compose restart
+
+# Check status
+docker compose ps
+
+# View logs (all services)
+docker compose logs -f
+
+# View logs (Milvus only)
+docker compose logs -f standalone
+
+
+TROUBLESHOOTING
+---------------
+# Check if Docker is running
+docker ps
+
+# View detailed container info
+docker inspect milvus-standalone
+
+# Check resource usage
+docker stats
+
+# Restart everything
+docker compose restart
+
+# Full restart (stop, remove, start)
+docker compose down
+docker compose up -d
+
+
+DATA MANAGEMENT
+---------------
+# Stop and remove containers (data persists)
+docker compose down
+
+# Stop and REMOVE ALL DATA (destructive!)
+docker compose down -v
+
+# List volumes
+docker volume ls
+
+# Inspect volume
+docker volume inspect milvus-standalone
+
+
+CONNECTION INFO
+---------------
+Milvus Server:  localhost:19530
+Attu Web UI:    http://localhost:8000
+MinIO Console:  http://localhost:9001 (minioadmin/minioadmin)
+
+
+PYTHON CONNECTION
+-----------------
+from pymilvus import connections, utility
+
+connections.connect(
+    alias="default",
+    host="localhost",
+    port="19530"
+)
+
+print(f"Version: {utility.get_server_version()}")
+print(f"Collections: {utility.list_collections()}")
+
+
+CLEANUP/UNINSTALL
+-----------------
+# Complete removal
+cd $HOME\milvus-docker
+docker compose down -v
+docker rmi milvusdb/milvus:v2.4.17
+cd ..
+Remove-Item -Recurse -Force milvus-docker
+EOF
+Output
+
+exit code 0

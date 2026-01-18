@@ -1,0 +1,65 @@
+# Environment variables (IMPORTANT: Never commit!)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+advrg_venv/
+venv/
+ENV/
+env/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+chroma_db/
+volumes/
+*.sqlite3
+*.log
+
+# Large model files
+*.bin
+*.pt
+*.safetensors
+*.onnx
+
+# Data files (if you don't want to commit them)
+data/
+datadocs/
+
+# Docker volumes
+volumes/
